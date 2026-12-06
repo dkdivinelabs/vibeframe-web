@@ -1,0 +1,40 @@
+{
+  "vibeframe.html": {
+    "title": "VibeFrame | Photo Collage Maker",
+    "description": "Photo collage and story maker for Android."
+  },
+  "index.html": {
+    "title": "VibeFrame | Photo Collages for Android",
+    "description": "Explore VibeFrame, an Android photo collage and story maker. Explore templates, scrapbooks and the photo editor."
+  },
+  "apps.html": {
+    "title": "Our Apps | VibeFrame",
+    "description": "Explore Android apps from VibeFrame.",
+    "content": "<article class=\"wrap reading\"><h1>Our Apps</h1><article class=\"card\"><img src=\"assets/icon.png\" width=\"64\" height=\"64\" alt=\"\"><h2>VibeFrame</h2><p>Photo grids, freestyle collages and story designs for Android.</p><a class=\"btn\" href=\"vibeframe.html\">View VibeFrame</a></article></article>"
+  },
+  "about.html": {
+    "title": "About Us | VibeFrame",
+    "description": "Meet VibeFrame.",
+    "content": "<article class=\"wrap reading\"><h1>About Us</h1><p class=\"lead\">VibeFrame builds Android tools for everyday creativity.</p><p>VibeFrame helps people turn their own photos into collages and stories. Its core editing and export tools work on the device, so a project can start with a few photos and finish in the gallery.</p><p><a href=\"apps.html\">Explore our apps</a> \u00b7 <a href=\"contact.html\">Contact VibeFrame</a></p></article>"
+  },
+  "contact.html": {
+    "title": "Contact Us | VibeFrame",
+    "description": "Contact VibeFrame.",
+    "content": "<article class=\"wrap reading\"><h1>Contact Us</h1><p class=\"lead\">Email us for help with VibeFrame, business inquiries or privacy questions.</p><p><a class=\"btn\" href=\"mailto:dkdivinelabs@gmail.com\">dkdivinelabs@gmail.com</a></p><p><a href=\"support.html\">Get help using VibeFrame</a></p></article>"
+  },
+  "support.html": {
+    "title": "App Support | VibeFrame",
+    "description": "Get help with projects, photos and exports.",
+    "content": "<article class=\"wrap reading\"><h1>App Support</h1><p class=\"lead\">Help with VibeFrame for Android.</p>\n<details><summary>How do I resume a draft?</summary><p>Open Projects and select your collage. Drafts live in the VibeFrame installation that created them.</p></details>\n<details><summary>Why can\u2019t I load a photo?</summary><p>Use Add photos to open Android\u2019s photo picker. If an image is cloud-only, download it to your device first and try again.</p></details>\n<details><summary>How do I save or share a collage?</summary><p>Open Preview, choose JPEG or PNG, then select Create image. Use Save to gallery or Share image. Older Android versions may show a file destination picker.</p></details>\n<details><summary>Can I move drafts from the earlier package?</summary><p>Android keeps drafts separate for each application ID. Save the finished collage from the earlier installation and import it as a photo into the current app if needed.</p></details>\n<h2>Report a problem</h2><p>Include the VibeFrame version, Android version, device model and steps to reproduce. Use a synthetic example if you attach a screenshot.</p><p><a class=\"btn\" href=\"mailto:dkdivinelabs@gmail.com?subject=VibeFrame%20support\">Email support</a></p></article>"
+  },
+  "terms.html": {
+    "title": "Terms & Conditions | VibeFrame",
+    "description": "Terms for VibeFrame and VibeFrame.",
+    "content": "<article class=\"wrap reading\"><h1>Terms &amp; Conditions</h1>\n<p>VibeFrame \u00b7 Last updated December 3, 2026</p>\n<h2>Using VibeFrame</h2><p>Use photos, text and other material you own or have permission to use. You retain your rights in your content and are responsible for what you choose to export or share.</p>\n<h2>Local projects</h2><p>Projects are saved on your device. Keep a copy of exports you want to keep, especially before clearing app storage, uninstalling or switching devices.</p>\n<h2>Third-party services</h2><p>Android, Google Play, GitHub and apps you share to have their own terms. Our <a href=\"privacy.html\">Privacy Policy</a> explains which services are used in each build.</p>\n<h2>Availability and support</h2><p>Features may change between versions and vary by device. These terms do not limit rights you have under applicable law. If something goes wrong, visit <a href=\"support.html\">App Support</a> or <a href=\"contact.html\">contact VibeFrame</a>.</p></article>"
+  },
+  "privacy.html": {
+    "title": "Privacy Policy | VibeFrame",
+    "description": "How VibeFrame and the VibeFrame site handle data.",
+    "content": "<article class=\"wrap reading\"><h1>Privacy Policy</h1>\n<p>VibeFrame for Android</p><p>Last updated December 3, 2026</p>\n<h2>Photos and permissions</h2><p>VibeFrame opens Android\u2019s photo picker and receives access to the images you select. The app does not request broad access to your photo library. It processes chosen photos and collage text on your device and saves compressed photo copies and drafts in private app storage. It leaves the original photos untouched.</p>\n<h2>Projects, exports and sharing</h2><p>Drafts, favorites, recent searches and preferences stay on your device. Saving an export writes a separate file to your gallery or a location you select. When you share, Android grants the receiving app temporary access to the exported image. That app handles the copy under its own policy. VibeFrame does not require an account.</p>\n<h2>Analytics and crash reporting</h2><p>VibeFrame\u2019s standard offline build excludes Firebase. A Firebase-enabled release uses Google Analytics for Firebase to measure app usage and Firebase Crashlytics to diagnose crashes. In that build, Google may receive app interaction events, installation and device identifiers, app and system details, crash stack traces and diagnostics. Crash reports may include Analytics events leading up to a crash. VibeFrame does not send your selected photos, draft text or search terms to these services. <a href=\"https://firebase.google.com/docs/android/play-data-disclosure\">Firebase data disclosures</a> \u00b7 <a href=\"https://policies.google.com/privacy\">Google Privacy Policy</a></p>\n<h2>Advertising</h2><p>The offline release excludes AdMob. The advertising-enabled release uses Google AdMob for banners, optional rewarded videos and occasional interstitials after a saved export. Google\u2019s User Messaging Platform checks consent before ad requests. Where required, ad privacy choices are available in Settings. Google may process IP addresses, app interactions, diagnostics and permitted device or account identifiers for ad delivery, measurement and fraud prevention. The advertising release and the separate QA build remove the Android advertising ID permission. The QA build uses Google sample ads. <a href=\"https://developers.google.com/admob/android/privacy/play-data-disclosure\">Google Mobile Ads data disclosures</a></p>\n<h2>Retention and deletion</h2><p>Delete drafts in Projects. Unused copies of imported photos become eligible for cleanup after 24 hours and are checked at app startup. Clear temporary exports in Settings. Clearing Android app storage removes private local projects and preferences. Delete gallery exports separately in your gallery or file manager.</p><p>For Firebase-enabled builds, Analytics retention follows the Firebase project settings. Google documents a 90-day retention period for Crashlytics stack traces and associated identifiers before deletion processing begins. Use the privacy contact route below for questions or requests about SDK data. <a href=\"https://firebase.google.com/support/privacy\">Firebase retention and security</a></p>\n<h2>Website visits and support</h2><p>This website uses no site analytics or advertising scripts. When hosted on GitHub Pages, GitHub logs visitor IP addresses for security. <a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection\">GitHub Pages data collection</a></p>\n<h2>Privacy contact</h2><p><a href=\"mailto:dkdivinelabs@gmail.com\">Email VibeFrame</a> for privacy inquiries.</p></article>"
+  }
+}

@@ -2,7 +2,7 @@
   "name": "vibeframe-website",
   "private": true,
   "scripts": {
-    "build": "esbuild src/gallery.jsx --bundle --minify --legal-comments=eof --define:process.env.NODE_ENV='\"production\"' --outfile=assets/site.js"
+    "build": "esbuild src/client.jsx --bundle --minify --legal-comments=eof --define:process.env.NODE_ENV='\"production\"' --outfile=assets/site.js && esbuild src/render.jsx --bundle --platform=node --packages=external --outfile=node_modules/.vibeframe-render.cjs && node node_modules/.vibeframe-render.cjs"
   },
   "dependencies": {
     "react": "19.3.1",
