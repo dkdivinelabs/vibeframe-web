@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 const play = 'https://play.google.com/store/apps/details?id=com.dkdivinelabs.vibeframe';
 const email = 'mailto:dkdivinelabs@gmail.com';
@@ -48,6 +48,19 @@ function Shot({ name, alt, priority = false }) {
 }
 
 function Hero({ product }) {
+  function followPointer(event) {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const stage = event.currentTarget;
+    const box = stage.getBoundingClientRect();
+    stage.style.setProperty('--pan-x', `${((event.clientX - box.left) / box.width - .5) * 32}px`);
+    stage.style.setProperty('--pan-y', `${((event.clientY - box.top) / box.height - .5) * 24}px`);
+  }
+
+  function resetPointer(event) {
+    event.currentTarget.style.removeProperty('--pan-x');
+    event.currentTarget.style.removeProperty('--pan-y');
+  }
+
   return <section className="wrap hero">
     <div className="hero-copy">
       <p className="kicker">Photo collage maker for Android</p>
@@ -55,8 +68,9 @@ function Hero({ product }) {
       <p className="lead">Turn your camera roll into photo strips, layered scrapbooks and stories worth keeping.</p>
       <div className="actions"><a className="button" href={play}>View on Google Play ↗</a><a className="text-link" href="#tour">See how it works ↓</a></div>
     </div>
-    <div className="hero-art">
-      <div className="hero-print"><Shot name="scrapbook" alt="City in Motion travel scrapbook in VibeFrame" priority /></div>
+    <div className="hero-art" onPointerMove={followPointer} onPointerLeave={resetPointer}>
+      <div className="hero-halo" aria-hidden="true" />
+      <div className="hero-print"><img src="assets/vibeframe/city-in-motion.jpg" alt="City in Motion travel scrapbook with layered photographs" width="565" height="730" /></div>
       <div className="hero-phone"><Shot name="home" alt="VibeFrame home screen with templates and social formats" priority /></div>
     </div>
   </section>;
@@ -75,6 +89,15 @@ function Layouts() {
 function AppTour() {
   const [selected, setSelected] = useState(0);
   const scene = scenes[selected];
+  const preview = useRef(null);
+  const opener = useRef(null);
+  const [opened, setOpened] = useState(false);
+
+  function openPreview(event) {
+    opener.current = event.currentTarget;
+    setOpened(true);
+    preview.current.showModal();
+  }
   return <section className="wrap section" id="tour">
     <h2>See VibeFrame in action.</h2>
     <div className="tour">
@@ -83,9 +106,19 @@ function AppTour() {
       </div>
       <div className={`tour-view tour-${scene.key}`} aria-live="polite" key={scene.key}>
         <div><h3>{scene.title}</h3><p>{scene.copy}</p></div>
-        <Shot name={scene.key} alt={`VibeFrame ${scene.label} screen`} />
+        <button className="tour-preview" type="button" onClick={openPreview} aria-label={`Enlarge ${scene.label} screenshot`}>
+          <Shot name={scene.key} alt={`VibeFrame ${scene.label} screen`} />
+          <span>Enlarge ↗</span>
+        </button>
       </div>
     </div>
+    <dialog className="screen-dialog" ref={preview} aria-labelledby="screen-title" onClose={() => {
+      setOpened(false);
+      opener.current?.focus();
+    }}>
+      <div className="screen-dialog-toolbar"><h3 id="screen-title">{scene.label} screenshot</h3><button type="button" onClick={() => preview.current.close()} autoFocus>Close</button></div>
+      {opened && <img src={`assets/vibeframe/${scene.key}-detail.jpg`} alt={`Full-size VibeFrame ${scene.label} screen`} />}
+    </dialog>
   </section>;
 }
 
@@ -108,7 +141,7 @@ export function Site({ page, content }) {
     <Header page={page} />
     {content ? <main id="main" dangerouslySetInnerHTML={{ __html: content }} /> : <main id="main">
       <Hero product={page === 'vibeframe.html'} /><Layouts /><AppTour /><Demo />
-      <section className="wrap download"><h2>What will you frame next?</h2><a className="button" href={play}>View on Google Play ↗</a></section>
+      <section className="wrap download"><div><h2>Make your first collage.</h2><p>Pick a layout, add your photos and save it to your gallery.</p></div><a className="button" href={play}>View on Google Play ↗</a></section>
     </main>}
     <Footer />
   </div>;
