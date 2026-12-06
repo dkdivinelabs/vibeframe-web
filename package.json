@@ -1,0 +1,14 @@
+{
+  "name": "vibeframe-website",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/gallery.jsx --bundle --minify --legal-comments=eof --define:process.env.NODE_ENV='\"production\"' --outfile=assets/site.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
